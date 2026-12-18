@@ -103,7 +103,7 @@ function Collection() {
 
 function WorksPreview() {
   return (
-    <section className="section tinted">
+    <section className="section blush">
       <div className="container">
         <SectionHead
           en="News · Works"
@@ -165,7 +165,8 @@ function About() {
 function StoryPreview() {
   const counts = useMemo(() => Object.fromEntries(stories.map((s) => [s.slug, countComments(s.slug)])), [])
   return (
-    <section className="section container">
+    <section className="section lavender">
+      <div className="container">
       <SectionHead
         en="Story"
         title="꽃날 이야기"
@@ -180,6 +181,7 @@ function StoryPreview() {
         {stories.slice(0, 3).map((s) => (
           <StoryCard key={s.slug} story={s} commentCount={counts[s.slug]} />
         ))}
+      </div>
       </div>
     </section>
   )

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { addComment, deleteComment, getComments } from '../lib/comments.js'
 
-const AVATAR_COLORS = ['#F3E1DA', '#F4EBCF', '#E3E8DC', '#E7E1EE', '#F0DDD0']
+const AVATAR_COLORS = ['#FBE1EB', '#E3EDDD', '#ECE3F7', '#F8D7E4', '#DCE8D6', '#E4D8F3']
 
 function timeAgo(iso) {
   const diff = (Date.now() - new Date(iso).getTime()) / 1000

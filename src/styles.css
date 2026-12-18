@@ -9,14 +9,25 @@
   --ink-soft: #6e6067;
   --ink-faint: #a0939a;
   --line: #e6ddd2;
-  --rose: #9c4a6e;
-  --rose-deep: #7d3556;
-  --rose-soft: #f5e4ea;
+  --rose: #c2577f;
+  --rose-deep: #a03f66;
+  --rose-soft: #fbe6ee;
   --sage: #7d9670;
   --sage-soft: #e4ebdf;
 
-  --serif: 'Gowun Batang', 'Noto Serif KR', serif;
-  --latin: 'Cormorant Garamond', 'Gowun Batang', serif;
+  /* 그린 · 핑크 · 퍼플 테마 */
+  --green: #5d7d55;
+  --green-deep: #3e5a3a;
+  --green-soft: #e6eee1;
+  --pink: #e58aab;
+  --pink-deep: #c2577f;
+  --pink-soft: #fbe6ee;
+  --purple: #9473c4;
+  --purple-deep: #6e4f9c;
+  --purple-soft: #eee7f8;
+
+  --serif: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+  --latin: 'Cormorant Garamond', serif;
   --sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
 
   --radius: 28px;
@@ -2242,4 +2253,318 @@ p {
     opacity: 1;
     transform: none;
   }
+}
+
+/* ═════════════ 그린 · 핑크 · 퍼플 테마 ═════════════ */
+.btn-dark {
+  background: var(--green-deep);
+}
+.btn-dark:hover {
+  background: var(--green);
+}
+.btn-line {
+  border-color: var(--green-deep);
+  color: var(--green-deep);
+}
+.btn-line:hover {
+  background: var(--green-deep);
+  color: var(--paper);
+}
+.logo-mark {
+  color: var(--green-deep);
+}
+.logo-en {
+  color: var(--purple);
+}
+.nav a:not(.btn)::after {
+  background: var(--pink);
+}
+
+/* 히어로: 부드러운 색 번짐 */
+.hero {
+  position: relative;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: -80px -12vw 0 -12vw;
+  z-index: -1;
+  background:
+    radial-gradient(38% 42% at 88% 18%, rgba(229, 138, 171, 0.22), transparent 70%),
+    radial-gradient(30% 38% at 62% 78%, rgba(148, 115, 196, 0.16), transparent 70%),
+    radial-gradient(34% 40% at 6% 30%, rgba(125, 150, 112, 0.16), transparent 70%);
+  pointer-events: none;
+}
+.hero h1 em {
+  background: linear-gradient(120deg, var(--pink-deep), var(--purple));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.hero-meta div:nth-child(1) strong {
+  color: var(--green);
+}
+.hero-meta div:nth-child(2) strong {
+  color: var(--pink-deep);
+}
+.hero-meta div:nth-child(3) strong {
+  color: var(--purple-deep);
+}
+.hero-main {
+  box-shadow: 0 40px 80px -40px rgba(148, 115, 196, 0.45);
+}
+.hero-badge span {
+  color: var(--purple);
+}
+
+/* 흐르는 띠: 초록 바탕에 분홍·보라 꽃 */
+.promise {
+  background: var(--green-deep);
+  border: 0;
+  color: #f3efe6;
+}
+.promise-track span:nth-child(odd) i {
+  color: var(--pink);
+}
+.promise-track span:nth-child(even) i {
+  color: #c7b2e8;
+}
+
+/* 섹션 배경 */
+.tinted,
+.blush {
+  background: linear-gradient(180deg, #fdf1f5 0%, #fbeef3 100%);
+}
+.lavender {
+  background: linear-gradient(180deg, #f6f1fb 0%, #f3edf9 100%);
+}
+.eyebrow {
+  color: var(--pink-deep);
+}
+.lavender .eyebrow,
+.blog-head .eyebrow {
+  color: var(--purple-deep);
+}
+#collection .eyebrow,
+#visit .eyebrow {
+  color: var(--green);
+}
+
+/* 컬렉션 카드: 카드마다 색 포인트 */
+.grid-4 > .card:nth-child(4n + 1) .card-en {
+  color: var(--pink-deep);
+}
+.grid-4 > .card:nth-child(4n + 2) .card-en {
+  color: var(--purple);
+}
+.grid-4 > .card:nth-child(4n + 3) .card-en {
+  color: var(--green);
+}
+.grid-4 > .card:nth-child(4n + 4) .card-en {
+  color: var(--purple);
+}
+.card-price {
+  color: var(--green-deep);
+}
+
+/* 태그·칩 */
+.tag {
+  background: var(--purple-soft);
+  color: var(--purple-deep);
+}
+.chip:hover {
+  border-color: var(--purple);
+  color: var(--purple-deep);
+}
+.chip.is-on {
+  background: var(--purple-deep);
+  border-color: var(--purple-deep);
+  color: #fff;
+}
+.keywords span {
+  border-color: var(--pink-soft);
+  background: #fff8fa;
+  color: var(--pink-deep);
+}
+.work-price {
+  color: var(--green-deep);
+}
+.spec-price {
+  color: var(--green-deep);
+}
+.order-box {
+  background: linear-gradient(120deg, var(--pink-soft), var(--purple-soft));
+}
+.story-card-cat {
+  color: var(--purple);
+}
+.link-more {
+  color: var(--green-deep);
+}
+.back:hover {
+  color: var(--green-deep);
+}
+
+/* 소개 */
+.about .stats dt:nth-of-type(1) {
+  color: var(--green);
+}
+.stats div:nth-child(1) dt {
+  color: var(--green);
+}
+.stats div:nth-child(2) dt {
+  color: var(--pink-deep);
+}
+.stats div:nth-child(3) dt {
+  color: var(--purple-deep);
+}
+
+/* 블로그 글 */
+.progress {
+  background: linear-gradient(90deg, var(--green), var(--pink), var(--purple));
+  height: 3px;
+}
+.article-body > p:first-child::first-letter {
+  color: var(--pink-deep);
+}
+.article-body blockquote::before {
+  color: var(--purple);
+}
+.article-body > h2 {
+  color: var(--green-deep);
+}
+.comments h2 span {
+  color: var(--pink-deep);
+}
+.author {
+  background: linear-gradient(120deg, #f7fbf4, #fdf3f7 55%, #f7f2fc);
+}
+
+/* 입력창 포커스 */
+.form input:focus,
+.form textarea:focus,
+.comment-form input:focus,
+.comment-form textarea:focus {
+  border-color: var(--purple);
+  box-shadow: 0 0 0 4px var(--purple-soft);
+}
+
+/* 푸터: 연한 초록 */
+.footer {
+  background: linear-gradient(180deg, #e9f0e4, #e1eadb);
+}
+.footer-mark {
+  color: rgba(62, 90, 58, 0.1);
+}
+.footer-cols h4 {
+  color: var(--green-deep);
+}
+.footer-tagline {
+  color: var(--green-deep);
+}
+
+/* 폰 메뉴 */
+.sheet-nav a:nth-child(1) em {
+  color: var(--green);
+}
+.sheet-nav a:nth-child(2) em {
+  color: var(--pink-deep);
+}
+.sheet-nav a:nth-child(3) em {
+  color: var(--purple);
+}
+.sheet-nav a:nth-child(4) em {
+  color: var(--green);
+}
+
+/* ═════════════ 글꼴: 프리텐다드 중심 ═════════════ */
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+h3 {
+  font-weight: 600;
+}
+.hero h1 {
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 1.12;
+}
+.section-head h2,
+.about h2,
+.blog-head h1,
+.article-head h1,
+.work-detail h1 {
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+.eyebrow {
+  font-family: var(--sans);
+  font-style: normal;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.card-en,
+.hero-badge span,
+.sheet-nav em {
+  font-family: var(--sans);
+  font-style: normal;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.logo-ko {
+  font-weight: 800;
+  letter-spacing: -0.05em;
+}
+.logo-en {
+  font-family: var(--sans);
+  font-style: normal;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.promise-track span,
+.about-caption,
+.order-box strong,
+.hero-badge strong,
+.spec-price,
+.stats dt,
+.hero-meta strong,
+.article-sub,
+.article-nav a,
+.footer-tagline,
+.mobile-bar-price strong,
+.comment-avatar {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.hero-meta strong,
+.stats dt {
+  font-weight: 700;
+}
+.article-body blockquote {
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.article-body > p:first-child::first-letter {
+  font-weight: 800;
+}
+.sheet-nav span {
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+.footer-tagline {
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+.mapcard-name {
+  font-weight: 800;
 }
