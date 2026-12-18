@@ -1,8 +1,10 @@
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
-import { Bloom, PhotoOrBloom } from '../components/Bloom.jsx'
+import { PhotoOrBloom } from '../components/Bloom.jsx'
+import Mark from '../components/Mark.jsx'
 import { SectionHead, WorkCard, StoryCard } from '../components/Cards.jsx'
 import { shop, collections, works, stories } from '../data.js'
+import MapCard from '../components/MapCard.jsx'
 import { countComments } from '../lib/comments.js'
 
 function Hero() {
@@ -41,19 +43,19 @@ function Hero() {
       </div>
       <div className="hero-visual rise rise-2">
         <div className="hero-main">
-          <Bloom palette="rose" variant={0} />
+          <img src="/photos/basket-roses.jpg" alt="꽃날에서 만든 가든 장미 라탄 바구니" fetchpriority="high" />
         </div>
         <div className="hero-badge">
           <div className="hero-badge-dot">
-            <Bloom palette="white" variant={2} />
+            <img src="/photos/basket-roses.jpg" alt="" />
           </div>
           <div>
             <span>Today’s flower</span>
-            <strong>겨울 라넌큘러스</strong>
+            <strong>가든 장미 바구니</strong>
           </div>
         </div>
         <div className="hero-sub">
-          <Bloom palette="butter" variant={1} />
+          <img src="/photos/chamomile-basket.jpg" alt="캐모마일 들꽃 바구니" />
         </div>
       </div>
     </section>
@@ -105,7 +107,7 @@ function WorksPreview() {
       <div className="container">
         <SectionHead
           en="News · Works"
-          title="꽃 날 소식"
+          title="꽃날 소식"
           desc="최근에 만든 꽃이에요. 마음에 드는 꽃이 있으면 같은 꽃으로 의뢰해 주세요."
           action={
             <Link className="link-more" to="/works">
@@ -127,7 +129,8 @@ function About() {
   return (
     <section className="section container about">
       <div className="about-visual reveal">
-        <Bloom palette="terra" variant={2} />
+        <img src="/photos/store-evening.jpg" alt="저녁 불이 켜진 꽃날 매장" loading="lazy" />
+        <span className="about-caption">광양 중마동, 초록 문의 작은 꽃집</span>
       </div>
       <div className="about-copy reveal">
         <p className="eyebrow">About</p>
@@ -137,7 +140,7 @@ function About() {
           평범한 하루가 특별해지도록
         </h2>
         <p>
-          ‘꽃 날’은 꽃이 피는 날, 그리고 꽃을 건네는 날이라는 뜻을 담았어요. 거창한 날이 아니어도 괜찮아요.
+          ‘꽃날’은 꽃이 피는 날, 그리고 꽃을 건네는 날이라는 뜻을 담았어요. 거창한 날이 아니어도 괜찮아요.
           고마운 사람에게, 혹은 나에게 건네는 작은 다발 하나가 오늘을 기억하게 만들어 주니까요.
         </p>
         <dl className="stats">
@@ -165,7 +168,7 @@ function StoryPreview() {
     <section className="section container">
       <SectionHead
         en="Story"
-        title="꽃 날 이야기"
+        title="꽃날 이야기"
         desc="꽃집에서 보낸 하루, 꽃 관리법, 손님들과 나눈 이야기를 적어요."
         action={
           <Link className="link-more" to="/story">
@@ -184,35 +187,17 @@ function StoryPreview() {
 
 function Visit() {
   return (
-    <section className="section container" id="visit">
-      <div className="visit reveal">
-        <div className="visit-info">
-          <p className="eyebrow">Visit &amp; Order</p>
-          <h2>꽃 날에 들러 주세요</h2>
-          <p className="visit-address">{shop.address}</p>
-          <ul className="hours">
-            {shop.hours.map((h) => (
-              <li key={h.label}>
-                <span>{h.label}</span>
-                <span>{h.value}</span>
-              </li>
-            ))}
-          </ul>
-          <div className="visit-actions">
-            <a className="btn btn-dark" href={`tel:${shop.phone.replaceAll('-', '')}`}>
-              전화로 주문하기
-            </a>
-            <a className="btn btn-line" href={`https://ig.me/m/${shop.instagram}`} target="_blank" rel="noreferrer">
-              인스타그램 DM @{shop.instagram}
-            </a>
-          </div>
-          <p className="note">꽃다발은 하루 전, 바구니와 대형 주문은 2–3일 전에 예약해 주시면 좋아요.</p>
-        </div>
-        <div className="map" role="img" aria-label="지도 자리">
-          <div className="map-pin">
-            <Bloom palette="rose" variant={2} />
-          </div>
-          <span className="map-label">지도는 가게 주소가 정해지면 연결할게요</span>
+    <section className="section container visit-wrap" id="visit">
+      <SectionHead en="Visit & Order" title="꽃날에 놀러 오세요" desc="하트 블록이 놓인 초록 문을 찾아 주세요. 꽃다발은 하루 전, 바구니와 대형 주문은 2–3일 전에 예약해 주시면 좋아요." />
+      <div className="visit-grid">
+        <figure className="visit-photo reveal">
+          <img src="/photos/store-day.jpg" alt="햇살 좋은 날의 꽃날 매장 앞, 초록 창틀과 하트 블록" loading="lazy" />
+          <figcaption>
+            <Mark size={18} /> 간판의 하트 꽃이 보이면 도착이에요
+          </figcaption>
+        </figure>
+        <div className="reveal">
+          <MapCard />
         </div>
       </div>
     </section>

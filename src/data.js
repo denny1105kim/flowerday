@@ -2,14 +2,17 @@
 // 주소·전화·영업시간·가격은 아직 임시 값이니 실제 정보로 바꿔 주세요.
 
 export const shop = {
-  name: '꽃 날',
+  name: '꽃날',
   nameEn: 'Flower Day',
+  owner: '배미옥',
   tagline: '오늘을 꽃 피우는 날',
   intro:
-    '계절의 꽃을 매일 아침 들여와, 받는 사람과 마음에 맞춰 한 다발씩 엮습니다. 특별한 날도, 그냥 그런 날도 꽃 날이 되도록.',
-  phone: '010-0000-0000',
-  instagram: 'flowerday',
-  address: '서울시 ○○구 ○○로 00, 1층',
+    '계절의 꽃을 매일 들여와, 받는 사람과 마음에 맞춰 한 다발씩 엮습니다. 특별한 날도, 그냥 그런 날도 꽃날이 되도록.',
+  phone: '010-4136-6212',
+  address: '전남 광양시 중마청룡길 8-5',
+  addressShort: '광양 중마동',
+  // 인스타그램과 영업시간은 아직 확인 전이에요. 실제 값으로 바꿔 주세요.
+  instagram: '', // 예: 'flowerday_gy' (비워 두면 인스타 버튼이 숨겨져요)
   hours: [
     { label: '화 – 토', value: '10:00 – 20:00' },
     { label: '일', value: '11:00 – 18:00' },
@@ -17,9 +20,15 @@ export const shop = {
   ],
 }
 
+const q = encodeURIComponent(shop.address)
+export const mapLinks = {
+  naver: `https://map.naver.com/p/search/${q}`,
+  kakao: `https://map.kakao.com/link/search/${q}`,
+}
+
 export const collections = [
   { id: 'bouquet', title: '꽃다발', en: 'Bouquet', desc: '선물과 기념일을 위한 계절 꽃다발', price: '35,000원부터', palette: 'rose', variant: 0 },
-  { id: 'basket', title: '꽃바구니', en: 'Basket', desc: '축하와 개업 선물로 좋은 바구니', price: '55,000원부터', palette: 'butter', variant: 2 },
+  { id: 'basket', title: '꽃바구니', en: 'Basket', desc: '축하와 개업 선물로 좋은 바구니', price: '55,000원부터', palette: 'butter', variant: 2, image: '/photos/basket-roses.jpg' },
   { id: 'plant', title: '화분 · 식물', en: 'Plants', desc: '오래 곁에 두는 초록 식물', price: '25,000원부터', palette: 'sage', variant: 1 },
   { id: 'subscription', title: '정기 꽃 구독', en: 'Subscription', desc: '2주마다 집으로 오는 제철 꽃', price: '월 59,000원', palette: 'lilac', variant: 2 },
 ]
@@ -30,6 +39,42 @@ export const collections = [
 // 이 형태 그대로 추가하게 됩니다.
 // ─────────────────────────────────────────────
 export const works = [
+  {
+    id: 'garden-rose-basket',
+    date: '2026-12-17',
+    category: '꽃바구니',
+    title: '가든 장미와 리시안셔스 라탄 바구니',
+    excerpt: '크림빛 가든 장미에 살구색 스프레이 장미, 붉은 거베라를 더해 풍성하게 담았어요.',
+    body: [
+      '손잡이가 있는 라탄 바구니에 크림빛 가든 장미와 하얀 리시안셔스를 넉넉히 꽂고, 살구색 스프레이 장미로 생기를 더했어요.',
+      '붉은 거베라 두 송이로 포인트를 주고, 자유롭게 뻗은 그린 소재와 마트리카리아로 들판에서 막 꺾어 온 듯한 느낌을 살렸습니다. 생신, 집들이, 감사 선물로 좋아요.',
+    ],
+    flowers: ['가든 장미', '스프레이 장미', '리시안셔스', '거베라', '마트리카리아'],
+    size: '대 (라탄 바구니)',
+    price: '가격 문의',
+    keywords: ['꽃바구니', '가든장미', '선물'],
+    image: '/photos/basket-roses.jpg',
+    palette: 'rose',
+    variant: 0,
+  },
+  {
+    id: 'chamomile-basket',
+    date: '2026-12-15',
+    category: '꽃바구니',
+    title: '캐모마일 들꽃 바구니',
+    excerpt: '작고 하얀 마트리카리아 사이로 빨간 열매와 노란 장미가 숨어 있는 들꽃 바구니예요.',
+    body: [
+      '데이지를 닮은 마트리카리아를 가득 채우고, 빨간 일렉스 열매와 오렌지·노랑 장미, 보랏빛 과꽃을 군데군데 넣었어요.',
+      '정돈되지 않은 듯 자연스러운 선이 매력이라, 받는 분 책상이나 식탁에 두기 좋아요.',
+    ],
+    flowers: ['마트리카리아', '일렉스 열매', '장미', '과꽃'],
+    size: '중 (라탄 바구니)',
+    price: '가격 문의',
+    keywords: ['들꽃', '캐모마일', '열매'],
+    image: '/photos/chamomile-basket.jpg',
+    palette: 'butter',
+    variant: 2,
+  },
   {
     id: 'white-ranunculus',
     date: '2026-12-16',
@@ -136,19 +181,19 @@ export const stories = [
     slug: 'first-winter',
     date: '2026-12-14',
     category: '꽃집 일기',
-    title: '꽃 날의 첫 겨울',
+    title: '꽃날의 첫 겨울',
     subtitle: '새벽 꽃 시장에서 시작하는 하루',
     readMinutes: 4,
     palette: 'white',
     variant: 2,
     body: [
       { type: 'p', text: '겨울 새벽의 꽃 시장은 생각보다 훨씬 분주해요. 해가 뜨기도 전에 트럭이 들어오고, 상자마다 막 도착한 꽃들이 숨을 고르고 있죠.' },
-      { type: 'p', text: '꽃 날을 열고 처음 맞는 겨울이라, 어떤 꽃을 들여와야 손님들이 좋아하실지 매일 고민이 많았어요. 결국 정답은 늘 같았어요. 지금 가장 예쁜 꽃을 고르는 것.' },
+      { type: 'p', text: '꽃날을 열고 처음 맞는 겨울이라, 어떤 꽃을 들여와야 손님들이 좋아하실지 매일 고민이 많았어요. 결국 정답은 늘 같았어요. 지금 가장 예쁜 꽃을 고르는 것.' },
       { type: 'h', text: '이번 겨울에 가장 예쁜 꽃' },
       { type: 'p', text: '라넌큘러스, 아네모네, 튤립. 겨울에서 봄으로 넘어가는 이 시기에만 만날 수 있는 꽃들이에요. 특히 라넌큘러스는 종이처럼 얇은 꽃잎이 수십 장 겹쳐 있어서, 피어나는 과정을 지켜보는 게 참 좋아요.' },
       { type: 'image', palette: 'rose', variant: 0, caption: '아침에 들어온 라넌큘러스' },
       { type: 'quote', text: '꽃은 사는 순간보다, 집에 데려가 매일 들여다보는 시간이 더 길어요.' },
-      { type: 'p', text: '그래서 꽃을 고를 때 오늘 활짝 핀 꽃보다는, 며칠에 걸쳐 천천히 피어날 꽃을 권해 드리곤 해요. 그 며칠이 모두 꽃 날이 되도록요.' },
+      { type: 'p', text: '그래서 꽃을 고를 때 오늘 활짝 핀 꽃보다는, 며칠에 걸쳐 천천히 피어날 꽃을 권해 드리곤 해요. 그 며칠이 모두 꽃날이 되도록요.' },
     ],
   },
   {
@@ -175,14 +220,14 @@ export const stories = [
     slug: 'why-flower-day',
     date: '2026-11-30',
     category: '꽃집 일기',
-    title: '가게 이름을 ‘꽃 날’로 지은 이유',
+    title: '가게 이름을 ‘꽃날’로 지은 이유',
     subtitle: '꽃이 피는 날, 꽃을 건네는 날',
     readMinutes: 2,
     palette: 'terra',
     variant: 2,
     body: [
       { type: 'p', text: '가게 이름을 정하는 데 꽤 오래 걸렸어요. 예쁜 이름은 많았지만, 이 가게가 어떤 곳이었으면 좋겠는지를 담은 이름을 찾고 싶었거든요.' },
-      { type: 'p', text: '‘꽃 날’은 꽃이 피는 날이기도 하고, 꽃을 건네는 날이기도 해요. 기념일이 아니어도, 그냥 그런 하루여도, 꽃 한 송이가 있으면 그날은 꽃 날이 된다고 생각했어요.' },
+      { type: 'p', text: '‘꽃날’은 꽃이 피는 날이기도 하고, 꽃을 건네는 날이기도 해요. 기념일이 아니어도, 그냥 그런 하루여도, 꽃 한 송이가 있으면 그날은 꽃날이 된다고 생각했어요.' },
       { type: 'quote', text: '오늘을 꽃 피우는 날.' },
       { type: 'p', text: '앞으로 이 공간에 꽃 이야기, 가게 이야기, 그리고 손님들과 나눈 이야기를 천천히 적어 보려고 해요. 편하게 댓글 남겨 주세요.' },
     ],

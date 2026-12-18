@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { shop } from '../data.js'
+import Mark from './Mark.jsx'
 
 const NAV = [
   { to: '/#collection', label: '꽃 고르기', en: 'Collection' },
@@ -14,6 +15,7 @@ const tel = `tel:${shop.phone.replaceAll('-', '')}`
 export function Logo() {
   return (
     <Link to="/" className="logo" aria-label={`${shop.name} 홈`}>
+      <Mark className="logo-mark" size={26} />
       <span className="logo-ko">{shop.name}</span>
       <span className="logo-en">{shop.nameEn}</span>
     </Link>
@@ -178,10 +180,15 @@ function Footer() {
                 <Link to="/story">이야기</Link>
               </p>
               <p>
-                <a href={`https://instagram.com/${shop.instagram}`} target="_blank" rel="noreferrer">
-                  Instagram
-                </a>
+                <Link to="/#visit">오시는 길</Link>
               </p>
+              {shop.instagram && (
+                <p>
+                  <a href={`https://instagram.com/${shop.instagram}`} target="_blank" rel="noreferrer">
+                    Instagram
+                  </a>
+                </p>
+              )}
             </div>
           </div>
         </div>
@@ -190,7 +197,9 @@ function Footer() {
         </p>
         <div className="footer-bottom">
           <Logo />
-          <p>© {new Date().getFullYear()} {shop.nameEn}. All rights reserved.</p>
+          <p>
+            대표 {shop.owner} · {shop.address} · © {new Date().getFullYear()} {shop.nameEn}
+          </p>
         </div>
       </div>
     </footer>

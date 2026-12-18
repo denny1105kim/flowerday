@@ -11,8 +11,8 @@ export default function Works() {
     <section className="section page-top container">
       <SectionHead
         en="News · Works"
-        title="꽃 날 소식"
-        desc="꽃 날에서 만든 꽃들이에요. 같은 꽃을 원하시면 작품을 눌러 의뢰해 주세요."
+        title="꽃날 소식"
+        desc="꽃날에서 만든 꽃들이에요. 같은 꽃을 원하시면 작품을 눌러 의뢰해 주세요."
       />
       <div className="chips filter" role="tablist">
         {categories.map((c) => (

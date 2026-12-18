@@ -1,18 +1,19 @@
 /* ─────────────────────────────────────────
-   꽃 날 · Flower Day — 디자인 토큰
+   꽃날 · Flower Day — 디자인 토큰
    ───────────────────────────────────────── */
 :root {
-  --cream: #f8f3eb;
-  --paper: #fffcf7;
-  --sand: #efe6d9;
-  --ink: #2a2420;
-  --ink-soft: #6f655c;
-  --ink-faint: #a0958a;
-  --line: #e5dbcd;
-  --rose: #cf7f6f;
-  --rose-deep: #a65a4b;
-  --rose-soft: #f4e2da;
-  --sage: #8fa382;
+  --cream: #faf6f0;
+  --paper: #fffdf9;
+  --sand: #efe8dd;
+  --ink: #2f2329;
+  --ink-soft: #6e6067;
+  --ink-faint: #a0939a;
+  --line: #e6ddd2;
+  --rose: #9c4a6e;
+  --rose-deep: #7d3556;
+  --rose-soft: #f5e4ea;
+  --sage: #7d9670;
+  --sage-soft: #e4ebdf;
 
   --serif: 'Gowun Batang', 'Noto Serif KR', serif;
   --latin: 'Cormorant Garamond', 'Gowun Batang', serif;
@@ -212,7 +213,7 @@ p {
   color: var(--paper);
 }
 .btn-dark:hover {
-  background: #453b34;
+  background: #4a3841;
 }
 .btn-line {
   border-color: var(--ink);
@@ -932,7 +933,7 @@ p {
   padding: 64px;
 }
 .visit .eyebrow {
-  color: #e6a596;
+  color: #e7a9c2;
 }
 .visit h2 {
   margin-bottom: 18px;
@@ -1401,6 +1402,332 @@ p {
 }
 .footer-bottom .logo-ko {
   font-size: 1.3rem;
+}
+
+
+/* ─────────────── 브랜드 (명함·간판) ─────────────── */
+.logo {
+  align-items: center;
+}
+.logo-mark {
+  color: var(--ink);
+  margin-right: -2px;
+  align-self: center;
+}
+.hero-main img,
+.hero-sub img,
+.hero-badge-dot img,
+.about-visual img,
+.visit-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hero-main img {
+  object-position: 50% 40%;
+}
+.hero-sub img {
+  object-position: 30% 50%;
+}
+.about-visual {
+  position: relative;
+}
+.about-caption {
+  position: absolute;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border-radius: 999px;
+  padding: 8px 18px;
+  font-family: var(--serif);
+  font-size: 0.92rem;
+}
+
+/* 오시는 길 */
+.visit-grid {
+  display: grid;
+  grid-template-columns: 0.82fr 1.18fr;
+  gap: 28px;
+  align-items: stretch;
+}
+.visit-photo {
+  position: relative;
+  margin: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  min-height: 560px;
+}
+.visit-photo img {
+  position: absolute;
+  inset: 0;
+  object-position: 50% 62%;
+}
+.visit-photo figcaption {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--paper) 90%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.mapcard {
+  height: 100%;
+  background: #fbf8f3;
+  border: 2.5px solid var(--sage);
+  border-radius: 30px;
+  padding: 10px;
+  box-shadow: 0 30px 60px -40px rgba(80, 60, 70, 0.35);
+}
+.mapcard-frame {
+  position: relative;
+  height: 100%;
+  border: 1px solid #a9b99f;
+  border-radius: 22px;
+  padding: 40px 40px 36px 34%;
+  overflow: hidden;
+}
+.mapcard-branch {
+  position: absolute;
+  left: -4px;
+  bottom: -4px;
+  width: 31%;
+  max-width: 250px;
+  height: auto;
+}
+.mapcard-name {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 2.6rem;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  color: #3b2231;
+}
+.mapcard-name em {
+  font-family: var(--latin);
+  font-weight: 500;
+  font-size: 1.5rem;
+  letter-spacing: 0.02em;
+  color: #8d3b63;
+  margin-left: 6px;
+}
+.mapcard-rule {
+  display: block;
+  width: 110px;
+  height: 1px;
+  background: var(--sage);
+  margin: 14px 0 24px;
+  position: relative;
+}
+.mapcard-rule::after {
+  content: '';
+  position: absolute;
+  left: 118px;
+  top: -5px;
+  width: 22px;
+  height: 10px;
+  border-radius: 10px 0;
+  background: #9db48f;
+  transform: rotate(-12deg);
+}
+.mapcard-map {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 8;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  transition: transform 0.3s var(--ease), box-shadow 0.3s;
+}
+.mapcard-map:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px -18px rgba(80, 50, 60, 0.4);
+}
+.mapcard-map svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.mapcard-pin {
+  position: absolute;
+  left: 52.8%;
+  top: 52%;
+  transform: translate(-50%, -100%);
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50% 50% 50% 0;
+  rotate: -45deg;
+  background: #3b2231;
+  color: #fbf6ef;
+  box-shadow: 0 8px 16px rgba(59, 34, 49, 0.35);
+  animation: drop 0.8s var(--ease) both;
+}
+.mapcard-pin .mark {
+  rotate: 45deg;
+}
+@keyframes drop {
+  from {
+    opacity: 0;
+    translate: 0 -16px;
+  }
+}
+.mapcard-tag {
+  position: absolute;
+  left: calc(52.8% + 30px);
+  top: calc(52% - 46px);
+  background: var(--paper);
+  border-radius: 999px;
+  padding: 3px 12px;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: #3b2231;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+.mapcard-open {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  border-radius: 999px;
+  padding: 4px 10px;
+}
+.mapcard-info {
+  list-style: none;
+  padding: 0;
+  margin: 26px 0 26px;
+  display: grid;
+  gap: 14px;
+  color: #3b2231;
+  font-size: 1.02rem;
+}
+.mapcard-info li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.mapcard-info svg {
+  flex: none;
+  color: var(--sage);
+  margin-top: 2px;
+}
+.mapcard-info a {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.mapcard-hour {
+  display: inline-block;
+  margin-right: 14px;
+}
+.mapcard-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.mapcard-actions .btn {
+  height: 46px;
+  padding: 0 20px;
+  font-size: 0.9rem;
+}
+.mapcard-leaves {
+  position: absolute;
+  width: 54px;
+}
+.mapcard-leaves.tr {
+  top: 14px;
+  right: 16px;
+}
+.mapcard-leaves.br {
+  bottom: 12px;
+  right: 14px;
+  transform: rotate(-35deg);
+}
+
+@media (max-width: 1024px) {
+  .visit-grid {
+    grid-template-columns: 1fr;
+  }
+  .visit-photo {
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+  }
+}
+@media (max-width: 720px) {
+  .logo-mark {
+    width: 22px;
+    height: 22px;
+  }
+  .about-caption {
+    font-size: 0.82rem;
+    bottom: 18px;
+  }
+  .visit-photo {
+    aspect-ratio: 4 / 4.4;
+  }
+  .visit-photo figcaption {
+    font-size: 0.8rem;
+  }
+  .mapcard {
+    border-radius: 24px;
+    padding: 7px;
+  }
+  .mapcard-frame {
+    border-radius: 18px;
+    padding: 28px 20px 24px;
+  }
+  .mapcard-branch {
+    width: 92px;
+    left: auto;
+    right: -8px;
+    top: -10px;
+    bottom: auto;
+    transform: scaleX(-1);
+    opacity: 0.95;
+  }
+  .mapcard-leaves.tr {
+    display: none;
+  }
+  .mapcard-name {
+    font-size: 2.1rem;
+  }
+  .mapcard-name em {
+    display: block;
+    margin: 4px 0 0;
+    font-size: 1.25rem;
+  }
+  .mapcard-map {
+    aspect-ratio: 16 / 10;
+  }
+  .mapcard-info {
+    font-size: 0.95rem;
+  }
+  .mapcard-hour {
+    display: block;
+  }
+  .mapcard-actions .btn {
+    flex: 1 1 calc(50% - 4px);
+  }
+  .mapcard-actions .btn-dark {
+    flex-basis: 100%;
+  }
 }
 
 /* 폰 하단 고정 바 (기본 숨김) */

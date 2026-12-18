@@ -14,7 +14,7 @@ export default function Story() {
     <section className="section page-top container">
       <header className="blog-head">
         <p className="eyebrow">Story</p>
-        <h1>꽃 날 이야기</h1>
+        <h1>꽃날 이야기</h1>
         <p className="section-desc">꽃집에서 보낸 하루와 꽃 이야기를 천천히 적어요.</p>
         <div className="chips filter center">
           {categories.map((c) => (

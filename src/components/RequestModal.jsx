@@ -21,7 +21,7 @@ export default function RequestModal({ work, onClose }) {
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value })
 
   const message = [
-    `[꽃 날 의뢰] ${work.title}`,
+    `[꽃날 의뢰] ${work.title}`,
     `이름: ${form.name || '-'}`,
     `받는 날짜: ${form.date || '-'}`,
     `받는 방법: ${form.pickup}`,
@@ -36,7 +36,7 @@ export default function RequestModal({ work, onClose }) {
   async function copyForDm() {
     await navigator.clipboard.writeText(message)
     setCopied(true)
-    window.open(`https://ig.me/m/${shop.instagram}`, '_blank', 'noopener')
+    if (shop.instagram) window.open(`https://ig.me/m/${shop.instagram}`, '_blank', 'noopener')
   }
 
   return (
@@ -94,7 +94,7 @@ export default function RequestModal({ work, onClose }) {
             문자로 의뢰 보내기
           </a>
           <button className="btn btn-line" onClick={copyForDm}>
-            {copied ? '복사됐어요 · DM에 붙여넣기' : '복사해서 인스타 DM'}
+            {copied ? '복사됐어요' : shop.instagram ? '복사해서 인스타 DM' : '내용 복사하기'}
           </button>
         </div>
       </div>
