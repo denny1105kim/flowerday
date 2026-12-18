@@ -4,7 +4,7 @@ import { formatDate } from '../data.js'
 
 export function SectionHead({ en, title, desc, action }) {
   return (
-    <div className="section-head">
+    <div className="section-head reveal">
       <div>
         <p className="eyebrow">{en}</p>
         <h2>{title}</h2>
@@ -17,7 +17,7 @@ export function SectionHead({ en, title, desc, action }) {
 
 export function WorkCard({ work }) {
   return (
-    <Link to={`/works/${work.id}`} className="work-card">
+    <Link to={`/works/${work.id}`} className="work-card reveal">
       <div className="work-media">
         <PhotoOrBloom image={work.image} alt={work.title} palette={work.palette} variant={work.variant} />
         <span className="work-cta">같은 꽃 의뢰하기</span>
@@ -36,7 +36,7 @@ export function WorkCard({ work }) {
 
 export function StoryCard({ story, commentCount, large = false }) {
   return (
-    <Link to={`/story/${story.slug}`} className={`story-card ${large ? 'is-large' : ''}`}>
+    <Link to={`/story/${story.slug}`} className={`story-card reveal ${large ? 'is-large' : ''}`}>
       <div className="story-card-media">
         <PhotoOrBloom image={story.image} alt={story.title} palette={story.palette} variant={story.variant} />
       </div>
@@ -48,6 +48,7 @@ export function StoryCard({ story, commentCount, large = false }) {
           {formatDate(story.date)} · {story.readMinutes}분 읽기
           {commentCount != null && <> · 댓글 {commentCount}</>}
         </p>
+        {large && <span className="read-more">읽어 보기</span>}
       </div>
     </Link>
   )

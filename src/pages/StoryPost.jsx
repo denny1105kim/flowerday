@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { Bloom, PhotoOrBloom } from '../components/Bloom.jsx'
 import Comments from '../components/Comments.jsx'
@@ -28,6 +29,19 @@ export default function StoryPost() {
   const { slug } = useParams()
   const index = stories.findIndex((s) => s.slug === slug)
   const story = stories[index]
+  const bar = useRef(null)
+
+  useEffect(() => {
+    const onScroll = () => {
+      const h = document.documentElement
+      const p = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)
+      bar.current?.style.setProperty('--p', p.toFixed(3))
+    }
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [slug])
+
   if (!story) return <NotFound />
 
   const newer = stories[index - 1]
@@ -35,6 +49,7 @@ export default function StoryPost() {
 
   return (
     <article className="page-top article">
+      <div className="progress" ref={bar} aria-hidden="true" />
       <header className="article-head container-narrow">
         <Link to="/story" className="back">
           ← 이야기 목록

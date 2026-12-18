@@ -8,7 +8,7 @@ import { countComments } from '../lib/comments.js'
 function Hero() {
   return (
     <section className="hero container">
-      <div className="hero-copy">
+      <div className="hero-copy rise">
         <p className="eyebrow">Seasonal Flower Studio</p>
         <h1>
           오늘을
@@ -21,17 +21,36 @@ function Hero() {
             작품 보고 의뢰하기
           </Link>
           <a className="btn btn-line" href={`tel:${shop.phone.replaceAll('-', '')}`}>
-            전화 주문 {shop.phone}
+            전화 주문
           </a>
         </div>
+        <div className="hero-meta">
+          <div>
+            <strong>매일 아침</strong>
+            <span>제철 꽃 입고</span>
+          </div>
+          <div>
+            <strong>당일</strong>
+            <span>픽업 · 퀵 배송</span>
+          </div>
+          <div>
+            <strong>1:1</strong>
+            <span>맞춤 제작 상담</span>
+          </div>
+        </div>
       </div>
-      <div className="hero-visual">
+      <div className="hero-visual rise rise-2">
         <div className="hero-main">
           <Bloom palette="rose" variant={0} />
         </div>
         <div className="hero-badge">
-          <span>Today’s</span>
-          <strong>겨울 라넌큘러스</strong>
+          <div className="hero-badge-dot">
+            <Bloom palette="white" variant={2} />
+          </div>
+          <div>
+            <span>Today’s flower</span>
+            <strong>겨울 라넌큘러스</strong>
+          </div>
         </div>
         <div className="hero-sub">
           <Bloom palette="butter" variant={1} />
@@ -61,9 +80,9 @@ function Collection() {
   return (
     <section className="section container" id="collection">
       <SectionHead en="Collection" title="어떤 꽃을 찾으세요?" desc="모든 꽃은 그날 들어온 꽃으로 만들어 사진과 조금씩 다를 수 있어요." />
-      <div className="grid-4">
+      <div className="grid-4 rail">
         {collections.map((c) => (
-          <Link key={c.id} className="card" to="/works">
+          <Link key={c.id} className="card reveal" to="/works">
             <div className="card-media">
               <PhotoOrBloom image={c.image} alt={c.title} palette={c.palette} variant={c.variant} />
             </div>
@@ -94,7 +113,7 @@ function WorksPreview() {
             </Link>
           }
         />
-        <div className="grid-3">
+        <div className="grid-3 rail">
           {works.slice(0, 3).map((w) => (
             <WorkCard key={w.id} work={w} />
           ))}
@@ -107,10 +126,10 @@ function WorksPreview() {
 function About() {
   return (
     <section className="section container about">
-      <div className="about-visual">
+      <div className="about-visual reveal">
         <Bloom palette="terra" variant={2} />
       </div>
-      <div className="about-copy">
+      <div className="about-copy reveal">
         <p className="eyebrow">About</p>
         <h2>
           꽃 한 다발로
@@ -154,7 +173,7 @@ function StoryPreview() {
           </Link>
         }
       />
-      <div className="grid-3">
+      <div className="grid-3 rail">
         {stories.slice(0, 3).map((s) => (
           <StoryCard key={s.slug} story={s} commentCount={counts[s.slug]} />
         ))}
@@ -166,7 +185,7 @@ function StoryPreview() {
 function Visit() {
   return (
     <section className="section container" id="visit">
-      <div className="visit">
+      <div className="visit reveal">
         <div className="visit-info">
           <p className="eyebrow">Visit &amp; Order</p>
           <h2>꽃 날에 들러 주세요</h2>

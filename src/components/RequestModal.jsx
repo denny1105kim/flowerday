@@ -42,6 +42,7 @@ export default function RequestModal({ work, onClose }) {
   return (
     <div className="modal-backdrop" onClick={onClose}>
       <div className="modal" role="dialog" aria-modal="true" aria-labelledby="req-title" onClick={(e) => e.stopPropagation()}>
+        <div className="modal-grip" aria-hidden="true" />
         <button className="modal-close" onClick={onClose} aria-label="닫기">
           ×
         </button>

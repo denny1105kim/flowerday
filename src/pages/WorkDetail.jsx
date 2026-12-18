@@ -67,12 +67,22 @@ export default function WorkDetail() {
 
       <section className="section container">
         <h2 className="sub-title">다른 작품도 둘러보세요</h2>
-        <div className="grid-3">
+        <div className="grid-3 rail">
           {others.map((w) => (
             <WorkCard key={w.id} work={w} />
           ))}
         </div>
       </section>
+
+      <div className="mobile-bar">
+        <div className="mobile-bar-price">
+          <span>{work.category}</span>
+          <strong>{work.price}</strong>
+        </div>
+        <button className="btn btn-dark" onClick={() => setOpen(true)}>
+          같은 꽃으로 의뢰하기
+        </button>
+      </div>
 
       {open && <RequestModal work={work} onClose={() => setOpen(false)} />}
     </>

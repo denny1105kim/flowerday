@@ -21,7 +21,7 @@ export default function Works() {
           </button>
         ))}
       </div>
-      <div className="grid-3">
+      <div className="grid-3 works-grid">
         {list.map((w) => (
           <WorkCard key={w.id} work={w} />
         ))}
